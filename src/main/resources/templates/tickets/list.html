@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tickets - Bug Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:insert="~{fragments :: nav}"></div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Tickets</h1>
+            <a th:href="@{/tickets/create}" class="btn btn-primary">New Ticket</a>
+        </div>
+
+        <table class="ticket-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Type</th>
+                    <th>Assignee</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="ticket : ${tickets}" th:onclick="'window.location.href=\'/tickets/' + ${ticket.id} + '\';'" style="cursor: pointer;">
+                    <td th:text="${ticket.id}"></td>
+                    <td th:text="${ticket.title}"></td>
+                    <td>
+                        <span class="badge" th:classappend="${ticket.status.name()}" th:text="${ticket.status}"></span>
+                    </td>
+                    <td>
+                        <span class="badge" th:classappend="${ticket.priority.name()}" th:text="${ticket.priority}"></span>
+                    </td>
+                    <td th:text="${ticket.type}"></td>
+                    <td th:text="${ticket.assignee != null ? ticket.assignee.username : 'Unassigned'}"></td>
+                    <td th:text="${#temporals.format(ticket.createdAt, 'yyyy-MM-dd')}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${#lists.isEmpty(tickets)}">No tickets found.</p>
+    </div>
+
+    <div th:insert="~{fragments :: footer}"></div>
+</body>
+</html>

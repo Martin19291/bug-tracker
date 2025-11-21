@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <nav th:fragment="nav">
+        <div class="navbar">
+            <a href="/" class="nav-brand">Bug Tracker</a>
+            <div class="nav-links">
+                <a th:href="@{/}">Dashboard</a>
+                <a th:href="@{/tickets}">Tickets</a>
+            </div>
+        </div>
+    </nav>
+
+    <footer th:fragment="footer">
+        <div class="footer">
+            <p>Bug Tracker &copy; 2025</p>
+        </div>
+    </footer>
+</body>
+</html>
