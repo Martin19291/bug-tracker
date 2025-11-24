@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'#' + ${ticket.id} + ' - ' + ${ticket.title}">Ticket Detail</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:insert="~{fragments :: nav}"></div>
+
+    <div class="container">
+        <div class="ticket-detail">
+            <div class="ticket-header">
+                <h1>
+                    <span class="ticket-id" th:text="'#' + ${ticket.id}"></span>
+                    <span th:text="${ticket.title}"></span>
+                </h1>
+            </div>
+
+            <div class="ticket-meta">
+                <span class="badge" th:classappend="${ticket.status.name()}" th:text="${ticket.status}"></span>
+                <span class="badge" th:classappend="${ticket.priority.name()}" th:text="${ticket.priority}"></span>
+                <span th:text="${ticket.type}"></span>
+                <span th:if="${ticket.reporter != null}" th:text="'Reported by ' + ${ticket.reporter.username}"></span>
+                <span th:text="'Created ' + ${#temporals.format(ticket.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+            </div>
+
+            <div class="ticket-description">
+                <h3>Description</h3>
+                <p th:text="${ticket.description}" th:if="${ticket.description != null}"></p>
+                <p th:if="${ticket.description == null}" class="text-muted">No description provided.</p>
+            </div>
+
+            <div class="ticket-actions">
+                <div class="action-group">
+                    <h3>Update Status</h3>
+                    <form th:action="@{'/tickets/' + ${ticket.id} + '/status'}" method="post" class="inline-form">
+                        <select name="status">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == ticket.status}"></option>
+                        </select>
+                        <button type="submit" class="btn btn-small">Update</button>
+                    </form>
+                </div>
+
+                <div class="action-group">
+                    <h3>Assign To</h3>
+                    <form th:action="@{'/tickets/' + ${ticket.id} + '/assign'}" method="post" class="inline-form">
+                        <select name="assigneeId">
+                            <option value="" th:selected="${ticket.assignee == null}">Unassigned</option>
+                            <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.username}" th:selected="${ticket.assignee != null and ticket.assignee.id == user.id}"></option>
+                        </select>
+                        <button type="submit" class="btn btn-small">Assign</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <a th:href="@{/tickets}" class="btn">Back to List</a>
+    </div>
+
+    <div th:insert="~{fragments :: footer}"></div>
+</body>
+</html>

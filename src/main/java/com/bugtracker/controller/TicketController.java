@@ -37,4 +37,29 @@ public class TicketController {
         ticketService.createTicket(ticket);
         return "redirect:/tickets";
     }
+
+    @GetMapping("/{id}")
+    public String ticketDetail(@PathVariable Long id, Model model) {
+        Ticket ticket = ticketService.getTicketById(id).orElse(null);
+        if (ticket == null) {
+            return "redirect:/tickets";
+        }
+        model.addAttribute("ticket", ticket);
+        model.addAttribute("statuses", TicketStatus.values());
+        model.addAttribute("users", userService.getAllUsers());
+        return "tickets/detail";
+    }
+
+    @PostMapping("/{id}/status")
+    public String updateStatus(@PathVariable Long id, @RequestParam TicketStatus status) {
+        ticketService.updateStatus(id, status);
+        return "redirect:/tickets/" + id;
+    }
+
+    @PostMapping("/{id}/assign")
+    public String assignTicket(@PathVariable Long id, @RequestParam Long assigneeId) {
+        User assignee = userService.getUserById(assigneeId).orElse(null);
+        ticketService.assignTicket(id, assignee);
+        return "redirect:/tickets/" + id;
+    }
 }
