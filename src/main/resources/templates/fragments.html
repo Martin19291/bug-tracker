@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
     <nav th:fragment="nav">
         <div class="navbar">
@@ -7,6 +7,10 @@
             <div class="nav-links">
                 <a th:href="@{/}">Dashboard</a>
                 <a th:href="@{/tickets}">Tickets</a>
+                <span sec:authentication="name"></span>
+                <form th:action="@{/auth/logout}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-small">Logout</button>
+                </form>
             </div>
         </div>
     </nav>

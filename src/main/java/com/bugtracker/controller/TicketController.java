@@ -33,7 +33,10 @@ public class TicketController {
     }
 
     @PostMapping("/create")
-    public String createTicket(@ModelAttribute Ticket ticket) {
+    public String createTicket(@ModelAttribute Ticket ticket, java.security.Principal principal) {
+        if (principal != null) {
+            userService.getUserByUsername(principal.getName()).ifPresent(ticket::setReporter);
+        }
         ticketService.createTicket(ticket);
         return "redirect:/tickets";
     }
