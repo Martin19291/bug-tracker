@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Bug Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:insert="~{fragments :: nav}"></div>
+
+    <div class="container">
+        <h1>Dashboard</h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" th:text="${totalTickets}">0</div>
+                <div class="stat-label">Total Tickets</div>
+            </div>
+            <div class="stat-card stat-open">
+                <div class="stat-number" th:text="${openCount}">0</div>
+                <div class="stat-label">Open</div>
+            </div>
+            <div class="stat-card stat-progress">
+                <div class="stat-number" th:text="${inProgressCount}">0</div>
+                <div class="stat-label">In Progress</div>
+            </div>
+            <div class="stat-card stat-resolved">
+                <div class="stat-number" th:text="${resolvedCount}">0</div>
+                <div class="stat-label">Resolved</div>
+            </div>
+            <div class="stat-card stat-closed">
+                <div class="stat-number" th:text="${closedCount}">0</div>
+                <div class="stat-label">Closed</div>
+            </div>
+        </div>
+
+        <h2>Recent Tickets</h2>
+        <table class="ticket-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="ticket : ${recentTickets}">
+                    <td th:text="${ticket.id}"></td>
+                    <td><a th:href="@{'/tickets/' + ${ticket.id}}" th:text="${ticket.title}"></a></td>
+                    <td><span class="badge" th:classappend="${ticket.status.name()}" th:text="${ticket.status}"></span></td>
+                    <td><span class="badge" th:classappend="${ticket.priority.name()}" th:text="${ticket.priority}"></span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:insert="~{fragments :: footer}"></div>
+</body>
+</html>
