@@ -19,8 +19,16 @@ public class TicketController {
     private UserService userService;
 
     @GetMapping
-    public String listTickets(Model model) {
-        model.addAttribute("tickets", ticketService.getAllTickets());
+    public String listTickets(@RequestParam(required = false) TicketStatus status,
+                              @RequestParam(required = false) TicketPriority priority,
+                              @RequestParam(required = false) String search,
+                              Model model) {
+        model.addAttribute("tickets", ticketService.getFilteredTickets(status, priority, search));
+        model.addAttribute("statuses", TicketStatus.values());
+        model.addAttribute("priorities", TicketPriority.values());
+        model.addAttribute("selectedStatus", status);
+        model.addAttribute("selectedPriority", priority);
+        model.addAttribute("search", search);
         return "tickets/list";
     }
 

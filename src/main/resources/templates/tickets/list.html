@@ -14,6 +14,25 @@
             <a th:href="@{/tickets/create}" class="btn btn-primary">New Ticket</a>
         </div>
 
+        <form th:action="@{/tickets}" method="get" class="filter-form">
+            <div class="filter-group">
+                <select name="status">
+                    <option value="">All Statuses</option>
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == selectedStatus}"></option>
+                </select>
+
+                <select name="priority">
+                    <option value="">All Priorities</option>
+                    <option th:each="p : ${priorities}" th:value="${p}" th:text="${p}" th:selected="${p == selectedPriority}"></option>
+                </select>
+
+                <input type="text" name="search" placeholder="Search by title..." th:value="${search}">
+
+                <button type="submit" class="btn">Filter</button>
+                <a th:href="@{/tickets}" class="btn">Clear</a>
+            </div>
+        </form>
+
         <table class="ticket-table">
             <thead>
                 <tr>

@@ -1,6 +1,7 @@
 package com.bugtracker.service;
 
 import com.bugtracker.model.Ticket;
+import com.bugtracker.model.TicketPriority;
 import com.bugtracker.model.TicketStatus;
 import com.bugtracker.model.User;
 import com.bugtracker.repository.TicketRepository;
@@ -54,5 +55,13 @@ public class TicketService {
 
     public long getTotalCount() {
         return ticketRepository.count();
+    }
+
+    public List<Ticket> getFilteredTickets(TicketStatus status, TicketPriority priority, String search) {
+        if (status == null && priority == null && (search == null || search.isEmpty())) {
+            return ticketRepository.findAll();
+        }
+        String searchTerm = (search != null && !search.isEmpty()) ? search : null;
+        return ticketRepository.findFiltered(status, priority, searchTerm);
     }
 }
