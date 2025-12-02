@@ -34,15 +34,21 @@ public class TicketService {
     }
 
     public void updateStatus(Long ticketId, TicketStatus newStatus) {
-        Ticket ticket = ticketRepository.findById(ticketId).get();
-        ticket.setStatus(newStatus);
-        ticketRepository.save(ticket);
+        Optional<Ticket> ticketOpt = ticketRepository.findById(ticketId);
+        if (ticketOpt.isPresent()) {
+            Ticket ticket = ticketOpt.get();
+            ticket.setStatus(newStatus);
+            ticketRepository.save(ticket);
+        }
     }
 
     public void assignTicket(Long ticketId, User assignee) {
-        Ticket ticket = ticketRepository.findById(ticketId).get();
-        ticket.setAssignee(assignee);
-        ticketRepository.save(ticket);
+        Optional<Ticket> ticketOpt = ticketRepository.findById(ticketId);
+        if (ticketOpt.isPresent()) {
+            Ticket ticket = ticketOpt.get();
+            ticket.setAssignee(assignee);
+            ticketRepository.save(ticket);
+        }
     }
 
     public List<Ticket> getTicketsByStatus(TicketStatus status) {
