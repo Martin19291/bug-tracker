@@ -3,9 +3,11 @@ package com.bugtracker.controller;
 import com.bugtracker.model.*;
 import com.bugtracker.service.TicketService;
 import com.bugtracker.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -41,7 +43,15 @@ public class TicketController {
     }
 
     @PostMapping("/create")
-    public String createTicket(@ModelAttribute Ticket ticket, java.security.Principal principal) {
+    public String createTicket(@Valid @ModelAttribute Ticket ticket,
+                               BindingResult result,
+                               Model model,
+                               java.security.Principal principal) {
+        if (result.hasErrors()) {
+            model.addAttribute("priorities", TicketPriority.values());
+            model.addAttribute("types", TicketType.values());
+            return "tickets/create";
+        }
         if (principal != null) {
             userService.getUserByUsername(principal.getName()).ifPresent(ticket::setReporter);
         }

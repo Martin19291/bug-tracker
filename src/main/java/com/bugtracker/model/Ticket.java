@@ -1,6 +1,9 @@
 package com.bugtracker.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 @Entity
@@ -11,6 +14,8 @@ public class Ticket {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Title is required")
+    @Size(max = 255, message = "Title must be less than 255 characters")
     @Column(nullable = false)
     private String title;
 
@@ -21,10 +26,12 @@ public class Ticket {
     @Column(nullable = false)
     private TicketStatus status;
 
+    @NotNull(message = "Priority is required")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private TicketPriority priority;
 
+    @NotNull(message = "Type is required")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private TicketType type;
